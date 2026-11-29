@@ -20,9 +20,9 @@ Shader "Custom/Cloud"
 
         Pass
         {
-
             Cull Off
             ZWrite Off
+            ZTest LEqual
             Blend SrcAlpha OneMinusSrcAlpha
 
             HLSLPROGRAM
@@ -36,6 +36,13 @@ Shader "Custom/Cloud"
                 float _CloudDensity;
                 float _EdgeSoftness;
             CBUFFER_END
+
+            float4 _EnvironmentLightDirection;
+            float4 _EnvironmentLightColor;
+            float _EnvironmentLightIntensity;
+
+            float4 _EnvironmentAmbientColor;
+            float _EnvironmentAmbientStrength;
 
             struct Attributes
             {
@@ -104,6 +111,33 @@ Shader "Custom/Cloud"
 
                 float d = min(min(d1, d2), min(d3, d4));
 
+                // Sun direction
+                float3 lightDir = normalize(
+                    _EnvironmentLightDirection.xyz
+                );
+
+                // Approximate directional scattering
+                float directional = saturate(
+                    0.5 + dot(p, lightDir.xy) / 0.8
+                );
+
+                float scattering = lerp(0.4, 1.0, directional);
+
+                // Direct sunlight
+                float3 light =
+                    _EnvironmentLightColor.rgb
+                    * _EnvironmentLightIntensity;
+
+                // Ambient skylight
+                float3 ambient =
+                    _EnvironmentAmbientColor.rgb
+                    * _EnvironmentAmbientStrength;
+
+                // Combine lighting
+                float3 finalColor =
+                    _CloudColor.rgb * input.color.rgb
+                    * (scattering * light + ambient);
+
                 float alpha = 1.0 - smoothstep(
                     -_EdgeSoftness,
                      _EdgeSoftness,
@@ -111,7 +145,7 @@ Shader "Custom/Cloud"
                 );
 
                 return half4(
-                    _CloudColor.rgb * input.color.rgb,
+                    finalColor,
                     alpha * _CloudDensity * _CloudColor.a * input.color.a
                 );
             }

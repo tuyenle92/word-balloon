@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Night Sky Material
-  m_Shader: {fileID: 4800000, guid: e260cfa7296ee7642b167f1eb5be5023, type: 3}
+  m_Shader: {fileID: 4800000, guid: e750577482ad54905996e6281d4da503, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -41,10 +41,21 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Daylight: 0.153
     - _EnableExternalAlpha: 0
+    - _GradientPower: 0.1
+    - _HazeFalloff: 5
+    - _HazeStrength: 0.431
     - _ZWrite: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _DayHorizonColor: {r: 0.863, g: 0.933, b: 0.9689999, a: 1}
+    - _DayZenithColor: {r: 0.15699998, g: 0.47499996, b: 0.773, a: 1}
+    - _HazeColor: {r: 0.29019994, g: 0.36079997, b: 0.4706, a: 1}
+    - _HorizonColor: {r: 0.22749993, g: 0.31369996, b: 0.4196, a: 1}
+    - _NightHorizonColor: {r: 0.14117648, g: 0.23137255, b: 0.33333334, a: 1}
+    - _NightZenithColor: {r: 0.02, g: 0.043137256, b: 0.09411765, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ZenithColor: {r: 0.043099955, g: 0.07449997, b: 0.01686, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

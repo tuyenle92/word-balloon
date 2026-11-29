@@ -17,13 +17,15 @@ Shader "Custom/Sun"
             "RenderPipeline" = "UniversalPipeline"
             "Queue" = "Transparent"
             "RenderType" = "Transparent"
-        } 
+        }
 
         Pass
         {
             Cull Off
             ZWrite Off
+            ZTest LEqual
             Blend SrcAlpha OneMinusSrcAlpha
+
 
             HLSLPROGRAM
             

@@ -45,16 +45,21 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Daylight: 0.554
     - _EnableExternalAlpha: 0
-    - _GradientPower: 1.61
+    - _GradientPower: 3
     - _HazeFalloff: 5
     - _HazeStrength: 0.6
     - _ZWrite: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _DayHorizonColor: {r: 0.863, g: 0.933, b: 0.9689999, a: 1}
+    - _DayZenithColor: {r: 0.15699998, g: 0.47499996, b: 0.773, a: 1}
     - _HazeColor: {r: 0.96, g: 0.96999997, b: 0.97999996, a: 1}
     - _HorizonColor: {r: 0.5294, g: 0.8078, b: 0.9804, a: 1}
+    - _NightHorizonColor: {r: 0.02, g: 0.02, b: 0.049999982, a: 1}
+    - _NightZenithColor: {r: 0.02, g: 0.02, b: 0.049999982, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _ZenithColor: {r: 0, g: 0.4587999, b: 0.49019992, a: 1}
   m_BuildTextureStacks: []

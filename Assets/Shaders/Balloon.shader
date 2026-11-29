@@ -14,6 +14,7 @@ Shader "Custom/ProceduralBalloon"
     {
         Tags
         {
+            "Queue" = "Geometry"
             "RenderPipeline" = "UniversalPipeline"
             "RenderType" = "Opaque"
         }
@@ -21,6 +22,9 @@ Shader "Custom/ProceduralBalloon"
         Pass
         {
             Cull Off
+            ZWrite On
+            ZTest LEqual
+            Blend Off
 
             HLSLPROGRAM
 
@@ -28,6 +32,13 @@ Shader "Custom/ProceduralBalloon"
             #pragma fragment frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            float4 _EnvironmentLightDirection;
+            float4 _EnvironmentLightColor;
+            float _EnvironmentLightIntensity;
+
+            float4 _EnvironmentAmbientColor;
+            float _EnvironmentAmbientStrength;
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseColor;
@@ -78,17 +89,16 @@ Shader "Custom/ProceduralBalloon"
                 );
 
                 float3 lightDir = normalize(
-                    _LightDirection.xyz
-                );
-
-                // Diffuse lighting
-                float diffuse = saturate(
-                    dot(normal, lightDir)
+                    _EnvironmentLightDirection.xyz
                 );
 
                 // Virtual camera direction
                 float3 viewDir = float3(0, 0, 1);
 
+                // Lambert diffuse
+                float diffuse = saturate(dot(normal, lightDir));
+
+                // Blinn-Phong specular
                 float3 halfDir = normalize(
                     lightDir + viewDir
                 );
@@ -99,13 +109,22 @@ Shader "Custom/ProceduralBalloon"
                     _Shininess
                 ) * _SpecularStrength;
 
-                // Combine lighting
-                float3 color =
-                _BaseColor.rgb * _Ambient
-                + _BaseColor.rgb * diffuse
-                + specular * _SpecularStrength;
+                specular *= step(0.0001, diffuse);
 
-                return half4(color, 1.0);
+                // Environmental light
+                float3 light = _EnvironmentLightColor.rgb * _EnvironmentLightIntensity;
+
+                // Ambient reflection
+                float3 ambient =
+                    _EnvironmentAmbientColor.rgb
+                    * _EnvironmentAmbientStrength;
+
+                // Combine lighting components
+                float3 finalColor =
+                    _BaseColor.rgb * (ambient + diffuse * light)
+                    + specular * light;
+                
+                return half4(finalColor, _BaseColor.a);
             }
 
             ENDHLSL

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8478527949638601122}
   - component: {fileID: 1751675965883354274}
   - component: {fileID: 2829042523166603644}
+  - component: {fileID: -3897104856707450092}
   m_Layer: 0
   m_Name: Sun
   m_TagString: Untagged
@@ -113,3 +114,20 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &-3897104856707450092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3596314148161062149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69123b4049197421297d16e7d6213f86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SunLight
+  lightDirection: {x: -0.5, y: 0.8, z: 1}
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  intensity: 1
+  ambientColor: {r: 0.86, g: 0.93, b: 1, a: 1}
+  ambientStrength: 0.3
