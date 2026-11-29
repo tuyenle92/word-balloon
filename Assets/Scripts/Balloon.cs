@@ -231,7 +231,6 @@ public class Balloon : MonoBehaviour
             Vector3 velocity = Random.Range(-2f, 2f) * direction;
             Vector3 center = (vertices[i] + vertices[i + 1] + vertices[i + 2]) / 3f;
             float angularVelocity = Random.Range(-220f, 220f);
-            // float shrinkRate = Random.Range(8f, 15f);
             float shrinkRate = 2f;
             Fragment fragment = new Fragment(center, velocity, angularVelocity, shrinkRate);
             
