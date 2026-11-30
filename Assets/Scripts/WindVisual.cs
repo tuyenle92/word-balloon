@@ -3,7 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(ParticleSystem))]
 public class WindVisual : MonoBehaviour
 {
-    [SerializeField]
     private WindField windField;
     
     private ParticleSystem particles;
@@ -11,6 +10,7 @@ public class WindVisual : MonoBehaviour
     void Awake()
     {
         particles = GetComponent<ParticleSystem>();
+        windField = new WindField();
     }
 
     void Update()

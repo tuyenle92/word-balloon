@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class WindField : MonoBehaviour
+public class WindField
 {
-    [SerializeField]
     private Vector2 windVelocity = new Vector2(0.5f, 0f);
 
     public Vector2 GetVelocity(Vector2 position)
