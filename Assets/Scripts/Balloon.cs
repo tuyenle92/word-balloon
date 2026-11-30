@@ -46,8 +46,6 @@ public class Balloon : MonoBehaviour
         );
         rend.material.SetColor("_BaseColor", color);
         GenerateBalloon();   
-        
-
     }
 
     void Update()
@@ -228,9 +226,9 @@ public class Balloon : MonoBehaviour
         for (int i = 0; i < fragmentCount; i++)
         {
             Vector3 direction = vertices[i].normalized;
-            Vector3 velocity = Random.Range(-2f, 2f) * direction;
+            Vector3 velocity = Random.Range(-8f, 8f) * direction;
             Vector3 center = (vertices[i] + vertices[i + 1] + vertices[i + 2]) / 3f;
-            float angularVelocity = Random.Range(-220f, 220f);
+            float angularVelocity = Random.Range(-320f, 320f);
             float shrinkRate = 2f;
             Fragment fragment = new Fragment(center, velocity, angularVelocity, shrinkRate);
             
