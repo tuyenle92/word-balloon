@@ -718,12 +718,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4049938306059450520, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4049938306059450520, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
+      propertyPath: InitialModule.startSpeed.minScalar
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
       propertyPath: EmissionModule.rateOverTime.maxCurve.m_Curve.Array.size
@@ -759,7 +767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8461609344663549598, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8461609344663549598, guid: adfee0dccdd5643c9ae06197be817dd8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1007,7 +1015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: e25bdb69eb12c43fa9a781533e7af982, type: 3}
       propertyPath: InitialModule.startSpeed.scalar
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: e25bdb69eb12c43fa9a781533e7af982, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.size
@@ -1023,7 +1031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: e25bdb69eb12c43fa9a781533e7af982, type: 3}
       propertyPath: InitialModule.startSpeed.minScalar
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: e25bdb69eb12c43fa9a781533e7af982, type: 3}
       propertyPath: InitialModule.startColor.minMaxState
@@ -1075,7 +1083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: e25bdb69eb12c43fa9a781533e7af982, type: 3}
       propertyPath: InitialModule.startLifetime.minMaxState
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4049938306059450520, guid: e25bdb69eb12c43fa9a781533e7af982, type: 3}
       propertyPath: InitialModule.startColor.maxGradient.atime0
