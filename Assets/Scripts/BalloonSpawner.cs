@@ -1,12 +1,11 @@
 using UnityEngine;
 using System.Collections;
 using TMPro;
-using System.Text;
 
 public class BalloonSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject balloonPrefab;
-    private Camera mainCam;
+    [SerializeField] private Camera mainCam;
     private char[] alphabet =
     {
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l',
@@ -14,9 +13,9 @@ public class BalloonSpawner : MonoBehaviour
         'y', 'z'
     };
 
-    void Awake()
+    void Start()
     {
-        mainCam = Camera.main;
+        StartCoroutine(SpawnBalloons("what"));
     }
 
     public void Spawn(string word)
@@ -26,22 +25,18 @@ public class BalloonSpawner : MonoBehaviour
 
     IEnumerator SpawnBalloons(string word)
     {
-        for (int i = 0; i < word.Length; i++)
+        while (true)
         {
-            float maxY = mainCam.transform.position.y - mainCam.orthographicSize - 1;
-            float minY = mainCam.transform.position.y - mainCam.orthographicSize - 4;
-            float x = Random.Range(-2f, 2f);
-            float y = Random.Range(maxY, minY);
+            float x = Random.Range(0.1f, 0.9f);
+            float y = Random.Range(-0.30f, -0.15f);
 
-            Vector3 position = new Vector3(x, y, 0);
+            Vector2 position = mainCam.ViewportToWorldPoint(new Vector2(x, y));
             GameObject balloon = Instantiate(balloonPrefab, position, Quaternion.identity);
-            TextMeshPro textMeshPro = balloon.transform.Find("Text").GetComponent<TextMeshPro>();
-            StringBuilder sb = new StringBuilder(word);
+            TextMeshPro textMeshPro = balloon.transform.Find("Letter").GetComponent<TextMeshPro>();
 
-            textMeshPro.text = sb[i].ToString();
-            balloon.name = "Balloon " + sb[i];
+            textMeshPro.text = alphabet[Random.Range(0, 25)].ToString();
+            balloon.name = "Balloon " + textMeshPro.text;   
+            yield return new WaitForSeconds(2);
         }
-        
-        yield return new WaitForSeconds(1);   
     }
 }
