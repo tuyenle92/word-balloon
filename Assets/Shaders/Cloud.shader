@@ -22,7 +22,7 @@ Shader "Custom/Cloud"
         {
             Cull Off
             ZWrite Off
-            ZTest LEqual
+            ZTest Always
             Blend SrcAlpha OneMinusSrcAlpha
 
             HLSLPROGRAM

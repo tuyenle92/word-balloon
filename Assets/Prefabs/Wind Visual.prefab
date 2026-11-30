@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5954436015689337939}
   - component: {fileID: 4845807779212475169}
   m_Layer: 0
-  m_Name: WindVisual
+  m_Name: Wind Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
