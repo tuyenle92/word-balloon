@@ -34,6 +34,17 @@ float BlinnPhongSpecular(
     return specular * specularStrength;
 }
 
+float Fresnel(
+    float3 normal,
+    float3 viewDir,
+    float f0)
+{
+    float cosTheta = saturate(dot(normal, viewDir));
+
+    return f0 + (1.0 - f0)
+        * pow(1.0 - cosTheta, 5.0);
+}
+
 // Combined environmental lighting
 float3 ApplyEnvironmentLighting(
     float3 baseColor,
@@ -71,13 +82,18 @@ float3 ApplyEnvironmentLighting(
     // Environment reflection
     float3 reflectionDir = reflect(-viewDir, normal);
 
-    float3 reflectionColor =
-        SampleEnvironment(reflectionDir);
+    float3 reflectionColor = SampleEnvironment(reflectionDir);
+
+    float fresnel = Fresnel(
+        normal,
+        viewDir,
+        reflectionStrength
+    );
 
     return lerp(
         finalColor,
         reflectionColor,
-        saturate(reflectionStrength)
+        fresnel
     );
 }
 
