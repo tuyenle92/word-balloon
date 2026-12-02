@@ -7,6 +7,8 @@ Shader "Custom/Trapezoid"
         _PointB("Point B", Vector) = (1, 0, 0, 0)
         _PointC("Point C", Vector) = (0, 1, 0, 0)
         _PointD("Point D", Vector) = (1, 0.5, 0, 0)
+         _Shininess("Shininess", Range(1, 128)) = 32
+        _SpecularStrength("Specular Strength", Range(0, 1)) = 0.4
     }
 
     SubShader
@@ -37,6 +39,8 @@ Shader "Custom/Trapezoid"
                 float2 _PointB;
                 float2 _PointC;
                 float2 _PointD;
+                float _Shininess;
+                float _SpecularStrength;
             CBUFFER_END
 
             struct Attributes

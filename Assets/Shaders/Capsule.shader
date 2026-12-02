@@ -3,7 +3,11 @@ Shader "Custom/Capsule"
     Properties
     {
         _Color("Color", Color) = (1, 1, 1, 1)
-        _Size("Size", Range(1, 5)) = 1
+        _HalfLength("Half Length", Range(0, 0.9)) = 0.5
+        _Radius("Radius", Range(0.01, 0.9)) = 0.3
+        _Shininess("Shininess", Range(1, 128)) = 32
+        _SpecularStrength("Specular Strength", Range(0, 1)) = 0.4
+        _ReflectionStrength("Reflection Strength", Range(0, 1)) = 0.2
     }
 
     SubShader
@@ -27,10 +31,15 @@ Shader "Custom/Capsule"
             #pragma fragment frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Includes/Lighting.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
-                float _Size;
+                float _HalfLength;
+                float _Radius;
+                float _Shininess;
+                float _SpecularStrength;
+                float _ReflectionStrength;
             CBUFFER_END
 
             struct Attributes
@@ -75,20 +84,39 @@ Shader "Custom/Capsule"
             }
             
             half4 frag(Varyings input) : SV_Target
-            {
-                float2 p = input.uv * 2 - 1;
+{
+                float2 p = input.uv * 2.0 - 1.0;
 
-                float w = 0.5;;
-                float h = 0.3;
+                float w = _HalfLength;
+                float r = _Radius;
 
-                float d1 = Rectangle(p, float2(w, h));
-                float d2 = Circle(p, float2(w, 0), h);
-                float d3 = Circle(p, float2(-w, 0), h);
-                float d = min(d1, min(d2, d3));
+                // Geometry
+                float2 center = float2(clamp(p.x, -w, w), 0.0);
+
+                float d = length(p - center) - r;
 
                 clip(-d);
 
-                return _Color * input.color;
+                // Surface normal
+                float2 q = (p - center) / r;
+
+                float z = sqrt(saturate(1.0 - dot(q, q)));
+
+                float3 normal = normalize(float3(q, z));
+
+                float3 viewDir = float3(0, 0, 1);
+
+                // Shared lighting
+                float3 finalColor = ApplyEnvironmentLighting(
+                    _Color.rgb,
+                    normal,
+                    viewDir,
+                    _Shininess,
+                    _SpecularStrength,
+                    _ReflectionStrength
+                );
+                
+                return half4(finalColor, _Color.a);
             }
             ENDHLSL
         }
