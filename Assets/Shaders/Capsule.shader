@@ -55,18 +55,6 @@ Shader "Custom/Capsule"
                 float2 uv : TEXCOORD0;
                 float4 color : COLOR;
             };
-
-            float Circle(float2 p, float2 c, float r)
-            {
-                return length(p - c) - r;
-            }
-
-            float Rectangle(float2 p, float2 halfSize)
-            {
-                float2 d = abs(p) - halfSize;
-
-                return max(d.x, d.y);
-            }
             
             Varyings vert(Attributes input)
             {
