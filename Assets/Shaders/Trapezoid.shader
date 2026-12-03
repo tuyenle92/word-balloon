@@ -2,13 +2,14 @@ Shader "Custom/Trapezoid"
 {
     Properties
     {
-        _Color("Color", Color) = (1, 1, 1, 1)
-        _PointA("Point A", Vector) = (0, 0.3, 0, 0)
-        _PointB("Point B", Vector) = (1, 0, 0, 0)
-        _PointC("Point C", Vector) = (0, 1, 0, 0)
+        _BaseColor("Base Color", Color) = (1, 1, 1, 1)
+        _PointA("Point A", Vector) = (0, 0, 0, 0)
+        _PointB("Point B", Vector) = (0.3, 0, 0, 0)
+        _PointC("Point C", Vector) = (0.5, 1, 0, 0)
         _PointD("Point D", Vector) = (1, 0.5, 0, 0)
          _Shininess("Shininess", Range(1, 128)) = 32
         _SpecularStrength("Specular Strength", Range(0, 1)) = 0.4
+        _ReflectionStrength("Reflection Strength", Range(0, 1)) = 0.2
     }
 
     SubShader
@@ -32,15 +33,17 @@ Shader "Custom/Trapezoid"
             #pragma fragment frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Includes/Lighting.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _Color;
-                float2 _PointA;
-                float2 _PointB;
-                float2 _PointC;
-                float2 _PointD;
+                float4 _BaseColor;
+                float4 _PointA;
+                float4 _PointB;
+                float4 _PointC;
+                float4 _PointD;
                 float _Shininess;
                 float _SpecularStrength;
+                float _ReflectionStrength;
             CBUFFER_END
 
             struct Attributes
@@ -58,22 +61,25 @@ Shader "Custom/Trapezoid"
             };
 
 
-            float Trapezoid(float2 p, float2 a, float2 b, float2 c, float2 d)
+            float EdgeDistance(float2 p, float2 a, float2 b)
             {
-                float m1 = (b.y - a.y) / (b.x - a.x);
-                float m2 = (d.y - c.y) / (d.x - c.x);
+                float2 edge = b - a;
+                float2 normal = normalize(float2(edge.y, -edge.x));
 
-                // Bottom edge: keep above
-                float d1 = a.y + m1 * (p.x - a.x) - p.y;
+                return dot(p - a, normal);
+            }
 
-                // Top edge: keep below
-                float d2 = p.y - c.y - m2 * (p.x - c.x);
-
-                // Left edge: keep right
-                float d3 = a.x - p.x;
-
-                // Right edge: keep left
-                float d4 = p.x - b.x;
+            float Trapezoid(
+                float2 p,
+                float2 a,
+                float2 b,
+                float2 c,
+                float2 d)
+            {
+                float d1 = EdgeDistance(p, a, b);
+                float d2 = EdgeDistance(p, b, d);
+                float d3 = EdgeDistance(p, d, c);
+                float d4 = EdgeDistance(p, c, a);
 
                 return max(max(d1, d2), max(d3, d4));
             }
@@ -97,6 +103,11 @@ Shader "Custom/Trapezoid"
             {
                 float2 p = input.uv;
 
+                float3 normalOS = float3(0, 0, 1);
+                float3 normal = TransformObjectToWorldNormal(normalOS);
+
+                float3 viewDir = float3(0, 0, 1);
+
                 float d = Trapezoid(
                     p,
                     _PointA.xy,
@@ -106,8 +117,17 @@ Shader "Custom/Trapezoid"
                 );
 
                 clip(-d);
+                
+                float3 finalColor = ApplyEnvironmentLighting(
+                    _BaseColor.rgb,
+                    normal,
+                    viewDir,
+                    _Shininess,
+                    _SpecularStrength,
+                    _ReflectionStrength
+                );
 
-                return _Color * input.color;
+                return half4(finalColor, _BaseColor.a);
             }
             ENDHLSL
         }

@@ -42,10 +42,18 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
+    - _ReflectionStrength: 0.2
+    - _Shininess: 32
     - _Size: 1
+    - _SpecularStrength: 0.26
     - _ZWrite: 0
     m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 0.6320754, g: 0.372686, b: 0.372686, a: 1}
+    - _PointA: {r: 0, g: 0, b: 0, a: 0}
+    - _PointB: {r: 0.3, g: 0, b: 0, a: 0}
+    - _PointC: {r: 0.5, g: 1, b: 0, a: 0}
+    - _PointD: {r: 1, g: 1, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
