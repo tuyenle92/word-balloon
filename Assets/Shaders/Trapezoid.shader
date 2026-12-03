@@ -10,6 +10,7 @@ Shader "Custom/Trapezoid"
          _Shininess("Shininess", Range(1, 128)) = 32
         _SpecularStrength("Specular Strength", Range(0, 1)) = 0.4
         _ReflectionStrength("Reflection Strength", Range(0, 1)) = 0.2
+        _SurfaceNormal("Surface Normal", Vector) = (0, 0.5, 1, 0)
     }
 
     SubShader
@@ -44,6 +45,7 @@ Shader "Custom/Trapezoid"
                 float _Shininess;
                 float _SpecularStrength;
                 float _ReflectionStrength;
+                float4 _SurfaceNormal;
             CBUFFER_END
 
             struct Attributes
@@ -103,7 +105,7 @@ Shader "Custom/Trapezoid"
             {
                 float2 p = input.uv;
 
-                float3 normalOS = float3(0, 0, 1);
+                float3 normalOS = normalize(_SurfaceNormal.xyz);
                 float3 normal = TransformObjectToWorldNormal(normalOS);
 
                 float3 viewDir = float3(0, 0, 1);
