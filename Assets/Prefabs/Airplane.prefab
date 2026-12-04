@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 9160751147433376576}
   - component: {fileID: 1853041053594685223}
   m_Layer: 0
-  m_Name: Fuselage
+  m_Name: Engine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -951,7 +951,7 @@ GameObject:
   - component: {fileID: 233686337694274395}
   - component: {fileID: 7867496170016032621}
   m_Layer: 0
-  m_Name: Engine
+  m_Name: Fuselage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
