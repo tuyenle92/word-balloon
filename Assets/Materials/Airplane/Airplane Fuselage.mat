@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Airplane Fuselage
-  m_Shader: {fileID: 4800000, guid: 28644675c1e124d67854c2d411079ab5, type: 3}
+  m_Shader: {fileID: 4800000, guid: 5c59846ba1ecf4ed7a666f860bde187a, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -45,6 +45,8 @@ Material:
     - _EdgeSoftness: 0.01
     - _EnableExternalAlpha: 0
     - _HalfLength: 0.5
+    - _NoseLength: 0.323
+    - _NosePower: 0.73
     - _Radius: 0.3
     - _ReflectionStrength: 0.2
     - _Shininess: 57.6
