@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Airplane Wing
-  m_Shader: {fileID: 4800000, guid: 61d39550ba90e49edbad6721cd212378, type: 3}
+  m_Name: Airplane Window
+  m_Shader: {fileID: 4800000, guid: 28644675c1e124d67854c2d411079ab5, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -42,19 +42,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
+    - _HalfLength: 0.5
+    - _Radius: 0.3
     - _ReflectionStrength: 0.2
     - _Shininess: 32
-    - _Size: 1
-    - _SpecularStrength: 0.26
+    - _SpecularStrength: 0.4
     - _ZWrite: 0
     m_Colors:
-    - _BaseColor: {r: 0.764151, g: 0.41451588, b: 0.41451588, a: 1}
-    - _Color: {r: 0.6320754, g: 0.372686, b: 0.372686, a: 1}
-    - _PointA: {r: 0, g: 0, b: 0, a: 0}
-    - _PointB: {r: 0.3, g: 0, b: 0, a: 0}
-    - _PointC: {r: 0.5, g: 1, b: 0, a: 0}
-    - _PointD: {r: 1, g: 1, b: 0, a: 0}
+    - _Color: {r: 0.2322891, g: 0.4136743, b: 0.5660378, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SurfaceNormal: {r: 0, g: 0.5, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
