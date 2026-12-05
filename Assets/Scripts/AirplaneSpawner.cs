@@ -21,7 +21,7 @@ public class AirplaneSpawner : MonoBehaviour
             Vector2 position = mainCam.ViewportToWorldPoint(new Vector2(x, y));
             GameObject airplane = Instantiate(airplanePrefab, position, Quaternion.identity);
             airplane.name = "Airplane";   
-            int spawnInterval = Random.Range(5, 20);
+            int spawnInterval = Random.Range(10, 20);
 
             yield return new WaitForSeconds(spawnInterval);
         }
