@@ -159,7 +159,7 @@ Transform:
   m_GameObject: {fileID: 5662890}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.74332, y: -0.27377, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -467,6 +467,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4bbbac4f6387540c085bde35e3974706, type: 3}
+--- !u!1 &473348609 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3596314148161062149, guid: 4e4c2f5a5a6054594ad925429813343e, type: 3}
+  m_PrefabInstance: {fileID: 3258436713276067079}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &876344681
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,6 +706,133 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_MaxRayIntersections: 0
+--- !u!1001 &1031452644
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1352759417544261618, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_Name
+      value: Moon
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7342605263151218918, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+--- !u!1 &1031452645 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1352759417544261618, guid: cf428bed15edd4a4094d28de85c48bd8, type: 3}
+  m_PrefabInstance: {fileID: 1031452644}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1523207898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1523207899}
+  - component: {fileID: 1523207900}
+  m_Layer: 0
+  m_Name: EnvironmentController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1523207899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523207898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1523207900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523207898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66785b27287f24555b1d4acc545fafb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  sunLightColor: {r: 1, g: 0.98, b: 0.922, a: 1}
+  sunIntensity: 1
+  dayAmbientColor: {r: 0.86, g: 0.93, b: 1, a: 1}
+  dayAmbientStrength: 0.3
+  moonLightColor: {r: 0.71, g: 0.8, b: 1, a: 1}
+  moonIntensity: 0.15
+  nightAmbientColor: {r: 0.4, g: 0.5, b: 0.7019608, a: 1}
+  nightAmbientStrength: 0.1
+  dayZenithColor: {r: 0.157, g: 0.475, b: 0.773, a: 1}
+  dayHorizonColor: {r: 0.863, g: 0.933, b: 0.969, a: 1}
+  nightZenithColor: {r: 0.043137256, g: 0.07450981, b: 0.16862746, a: 1}
+  nightHorizonColor: {r: 0.22745098, g: 0.3137255, b: 0.41960785, a: 1}
+  daylight: 1
+  gradientPower: 0.65
+  hazeColor: {r: 0.96, g: 0.97, b: 0.98, a: 1}
+  hazeStrength: 0.6
+  hazeFalloff: 5
+  targetCamera: {fileID: 916029345}
+  lightDepth: 1
+  sun: {fileID: 473348609}
+  moon: {fileID: 1031452645}
 --- !u!1 &1563103432
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,6 +1074,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3897104856707450092, guid: 4e4c2f5a5a6054594ad925429813343e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -3897104856707450092, guid: 4e4c2f5a5a6054594ad925429813343e, type: 3}
       propertyPath: targetCamera
       value: 
@@ -1399,9 +1535,11 @@ SceneRoots:
   - {fileID: 916029346}
   - {fileID: 1563103434}
   - {fileID: 5662892}
+  - {fileID: 1523207899}
   - {fileID: 876344684}
   - {fileID: 276826638}
   - {fileID: 32399154}
   - {fileID: 7778714778405980026}
   - {fileID: 1700100934}
   - {fileID: 3258436713276067079}
+  - {fileID: 1031452644}
