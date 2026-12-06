@@ -37,9 +37,13 @@ Shader "Custom/Cloud"
                 float _EdgeSoftness;
             CBUFFER_END
 
-            float4 _EnvironmentLightDirection;
-            float4 _EnvironmentLightColor;
-            float _EnvironmentLightIntensity;
+            float4 _SunLightDirection;
+            float4 _SunLightColor;
+            float _SunLightIntensity;
+
+            float4 _MoonLightDirection;
+            float4 _MoonLightColor;
+            float _MoonLightIntensity;
 
             float4 _EnvironmentAmbientColor;
             float _EnvironmentAmbientStrength;
@@ -111,10 +115,18 @@ Shader "Custom/Cloud"
 
                 float d = min(min(d1, d2), min(d3, d4));
 
-                // Sun direction
-                float3 lightDir = normalize(
-                    _EnvironmentLightDirection.xyz
+                // Sun light direction
+                float3 sunLightDir = normalize(
+                    _SunLightDirection.xyz
                 );
+
+                // Moon light direction
+                float3 moonLightDir = normalize(
+                    _MoonLightDirection.xyz
+                );
+
+                // Light direction
+                float3 lightDir = sunLightDir + moonLightDir;
 
                 // Approximate directional scattering
                 float directional = saturate(
@@ -124,14 +136,20 @@ Shader "Custom/Cloud"
                 float scattering = lerp(0.4, 1.0, directional);
 
                 // Direct sunlight
-                float3 light =
-                    _EnvironmentLightColor.rgb
-                    * _EnvironmentLightIntensity;
+                float3 sunLight =
+                    _SunLightColor.rgb
+                    * _SunLightIntensity;
+
+                // Direct moonlight
+                float3 moonLight = _MoonLightColor.rgb * _MoonLightIntensity;
 
                 // Ambient skylight
                 float3 ambient =
                     _EnvironmentAmbientColor.rgb
                     * _EnvironmentAmbientStrength;
+
+                // Lighting
+                float3 light = moonLight + sunLight;
 
                 // Combine lighting
                 float3 finalColor =
