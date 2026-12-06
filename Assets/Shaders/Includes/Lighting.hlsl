@@ -3,11 +3,15 @@
 #include "Environment.hlsl"
 
 // Global environmental lighting properties
-float4 _EnvironmentLightDirection;
-float4 _EnvironmentLightColor;
-float4 _EnvironmentAmbientColor;
+float4 _SunLightDirection;
+float4 _SunLightColor;
+float _SunLightIntensity;
 
-float _EnvironmentLightIntensity;
+float4 _MoonLightDirection;
+float4 _MoonLightColor;
+float _MoonLightIntensity;
+
+float4 _EnvironmentAmbientColor;
 float _EnvironmentAmbientStrength;
 
 // Lambert diffuse
@@ -45,19 +49,22 @@ float Fresnel(
         * pow(1.0 - cosTheta, 5.0);
 }
 
-// Combined environmental lighting
-float3 ApplyEnvironmentLighting(
+float3 CalculateDirectionalLighting(
     float3 baseColor,
     float3 normal,
     float3 viewDir,
+    float3 lightDir,
+    float3 lightColor,
+    float intensity,
     float shininess,
-    float specularStrength,
-    float reflectionStrength)
+    float specularStrength)
 {
-    float3 lightDir =
-        normalize(_EnvironmentLightDirection.xyz);
+    lightDir = normalize(lightDir);
 
-    float diffuse = LambertDiffuse(normal, lightDir);
+    float diffuse = LambertDiffuse(
+        normal,
+        lightDir
+    );
 
     float specular = BlinnPhongSpecular(
         normal,
@@ -69,20 +76,60 @@ float3 ApplyEnvironmentLighting(
 
     specular *= step(0.0001, diffuse);
 
-    float3 light = _EnvironmentLightColor.rgb
-                 * _EnvironmentLightIntensity;
+    float3 light = lightColor * intensity;
 
-    float3 ambient = _EnvironmentAmbientColor.rgb
-                   * _EnvironmentAmbientStrength;
+    return baseColor * diffuse * light
+         + specular * light;
+}
 
+// Combined environmental lighting
+float3 ApplyEnvironmentLighting(
+    float3 baseColor,
+    float3 normal,
+    float3 viewDir,
+    float shininess,
+    float specularStrength,
+    float reflectionStrength)
+{
+    // Direct sunlight
+    float3 sunlight = CalculateDirectionalLighting(
+        baseColor,
+        normal,
+        viewDir,
+        _SunLightDirection.xyz,
+        _SunLightColor.rgb,
+        _SunLightIntensity,
+        shininess,
+        specularStrength
+    );
+
+    // Direct moonlight
+    float3 moonlight = CalculateDirectionalLighting(
+        baseColor,
+        normal,
+        viewDir,
+        _MoonLightDirection.xyz,
+        _MoonLightColor.rgb,
+        _MoonLightIntensity,
+        shininess,
+        specularStrength
+    );
+
+    // Indirect ambient illumination
+    float3 ambient =
+        baseColor *
+        _EnvironmentAmbientColor.rgb *
+        _EnvironmentAmbientStrength;
+
+    // Superposition of light contributions
     float3 finalColor =
-        baseColor * (ambient + diffuse * light)
-        + specular * light;
+        sunlight + moonlight + ambient;
 
     // Environment reflection
     float3 reflectionDir = reflect(-viewDir, normal);
 
-    float3 reflectionColor = SampleEnvironment(reflectionDir);
+    float3 reflectionColor =
+        SampleEnvironment(reflectionDir);
 
     float fresnel = Fresnel(
         normal,
