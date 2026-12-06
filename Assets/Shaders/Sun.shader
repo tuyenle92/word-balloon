@@ -33,6 +33,8 @@ Shader "Custom/Sun"
             #pragma fragment frag
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            
+            float _EnvironmentDaylight;
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _SunColor;
@@ -97,8 +99,9 @@ Shader "Custom/Sun"
                 );
 
                 float alpha = disc + glow * (1.0 - disc);
-
-                return half4(color, alpha);
+                float visibility = smoothstep(0, 0.4, _EnvironmentDaylight);
+                
+                return half4(color, alpha * visibility);
             }
             ENDHLSL
         }

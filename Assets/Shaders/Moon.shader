@@ -32,6 +32,8 @@ Properties
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+            float _EnvironmentDaylight;
+
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
                 float4 _MariaColor;
@@ -131,7 +133,9 @@ Properties
                     maria * _SurfaceContrast
                 );
 
-                return half4(finalColor, alpha * _Color.a);
+                float visibility = 1 - smoothstep(0.3, 0.8, _EnvironmentDaylight);
+
+                return half4(finalColor, visibility * alpha * _Color.a);
             }
             ENDHLSL
         }
