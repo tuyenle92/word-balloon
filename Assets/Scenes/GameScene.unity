@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 5662892}
   - component: {fileID: 5662891}
   m_Layer: 0
-  m_Name: Airplane Spawner
+  m_Name: AirplaneSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
