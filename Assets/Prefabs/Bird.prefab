@@ -180,7 +180,7 @@ MonoBehaviour:
           z: -0.24274416
           w: 0.92579705
     - Position:
-        x: -1.5
+        x: -1.3
         y: 1
         z: 0
       TangentIn:
@@ -198,8 +198,8 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: -1.2000011
-        y: 0.6000005
+        x: -1.000001
+        y: 0.7000005
         z: 0
       TangentIn:
         x: 0
@@ -222,17 +222,17 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -0.22360702
+        z: -0.16728817
       TangentOut:
         x: 0
         y: 0
-        z: 0.22360684
+        z: 0.19894007
       Rotation:
         value:
-          x: 0.26036888
-          y: 0.6574253
-          z: 0.5268904
-          w: 0.47157872
+          x: 0.3868559
+          y: 0.59189737
+          z: 0.58391744
+          w: 0.39879876
     m_MetaData:
     - Mode: 4
       Tension: 0.5
@@ -240,7 +240,7 @@ MonoBehaviour:
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
-    - Mode: 4
+    - Mode: 3
       Tension: 0.5
     - Mode: 2
       Tension: 0.5
@@ -454,7 +454,7 @@ Transform:
   m_GameObject: {fileID: 8490850563413661830}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalPosition: {x: 0.1, y: 0.3, z: 0}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
