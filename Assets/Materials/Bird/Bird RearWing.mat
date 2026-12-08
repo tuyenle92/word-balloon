@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bird RearWing
-  m_Shader: {fileID: 4800000, guid: e260cfa7296ee7642b167f1eb5be5023, type: 3}
+  m_Shader: {fileID: 4800000, guid: 23785159dcba34728be3b40d864f4c42, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -42,8 +42,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
+    - _NormalSharpness: 8
+    - _ReflectionStrength: 0.2
+    - _RoundingRadius: 0.15
+    - _Shininess: 32
+    - _SpecularStrength: 0.8
     - _ZWrite: 0
     m_Colors:
+    - _BaseColor: {r: 0.372686, g: 0.6320754, b: 0.47799897, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
