@@ -5,7 +5,7 @@ using Unity.Mathematics;
 [RequireComponent(typeof(MeshFilter))]
 [RequireComponent(typeof(MeshRenderer))]
 [RequireComponent(typeof(SplineContainer))]
-class BirdBody: MonoBehaviour
+class SplineMeshGenerator: MonoBehaviour
 {
     private MeshFilter meshFilter;
     private SplineContainer splineContainer;
