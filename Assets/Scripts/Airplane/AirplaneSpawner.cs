@@ -16,7 +16,7 @@ public class AirplaneSpawner : MonoBehaviour
         while (true)
         {
             float x = Random.Range(-1f, 0f);
-            float y = Random.Range(1f, 0.1f);
+            float y = Random.Range(1f, 0.5f);
 
             Vector2 position = mainCam.ViewportToWorldPoint(new Vector2(x, y));
             GameObject airplane = Instantiate(airplanePrefab, position, Quaternion.identity);
