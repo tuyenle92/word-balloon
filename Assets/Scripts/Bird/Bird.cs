@@ -10,6 +10,12 @@ class Bird: MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         speed = Random.Range(0.2f, 0.6f);
     }
+    
+    void Update()
+    {
+        DestoryIfOutOfGameView();
+    }
+
     void FixedUpdate()
     {
         if (rb == null)
@@ -23,7 +29,7 @@ class Bird: MonoBehaviour
         );
     }
 
-    void Update()
+    private void DestoryIfOutOfGameView()
     {
         if (gameObject == null)
             return;
