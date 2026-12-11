@@ -14,7 +14,6 @@ public class WingFlapAnimation : MonoBehaviour
     {
         splineContainer = GetComponent<SplineContainer>();
         restRotation = transform.localRotation;
-        Debug.Log(splineContainer.Splines.ToArray().Length);
     }
 
     void Update()
