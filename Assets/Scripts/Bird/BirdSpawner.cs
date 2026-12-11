@@ -9,7 +9,7 @@ class BirdSpawner: MonoBehaviour
     {
         StartCoroutine(SpawnBirds());
     }
-
+    
     IEnumerator SpawnBirds()
     {
         while (true)
